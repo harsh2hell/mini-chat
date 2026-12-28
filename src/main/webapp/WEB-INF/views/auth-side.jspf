@@ -1,0 +1,6 @@
+<%-- The picture beside the sign-in and create-account forms. --%>
+<div class="scene scene-bubbles" aria-hidden="true">
+    <p>Are we presenting today?</p>
+    <p class="reply">Yes, at 11. Is the project running?</p>
+    <p>It is. Come to General.</p>
+</div>

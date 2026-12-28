@@ -1,0 +1,47 @@
+plugins {
+    id 'war'
+    id 'application'
+}
+
+group = 'com.minichat'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+// Tomcat supplies the servlet, JSP and EL classes, so they stay out of the WAR.
+configurations.configureEach {
+    exclude group: 'jakarta.servlet', module: 'jakarta.servlet-api'
+    exclude group: 'jakarta.el', module: 'jakarta.el-api'
+}
+
+dependencies {
+    providedCompile 'org.apache.tomcat.embed:tomcat-embed-core:10.1.63'
+    providedCompile 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.63'
+
+    implementation 'com.h2database:h2:2.3.232'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'
+    runtimeOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'com.minichat.Main'
+}
+
+run {
+    systemProperty 'minichat.db', file('data/chat').absolutePath
+}
+
+test {
+    useJUnitPlatform()
+}

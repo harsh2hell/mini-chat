@@ -1,0 +1,9 @@
+<%-- The last section of the pages anyone can open. --%>
+<section class="band tone-5 join">
+    <h2>Come and say hello</h2>
+    <c:choose>
+        <c:when test="${empty sessionScope.user}"><a class="button light" href="${base}/register">Create an account</a></c:when>
+        <c:otherwise><a class="button light" href="${base}/chat">Open chat</a></c:otherwise>
+    </c:choose>
+    <p>Mini Chat is an Advanced Java project made with servlets, JSP and JDBC.</p>
+</section>

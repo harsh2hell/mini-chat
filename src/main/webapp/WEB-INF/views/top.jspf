@@ -1,0 +1,9 @@
+<%-- The links at the top of the pages anyone can open. --%>
+<nav class="top" aria-label="Main">
+    <a class="brand" href="${base}/home"><img src="${base}/img/favicon-light.svg" alt="" width="30" height="30">Mini Chat</a>
+    <a href="${base}/how-it-works">How it works</a>
+    <c:choose>
+        <c:when test="${empty sessionScope.user}"><a href="${base}/login">Sign in</a></c:when>
+        <c:otherwise><a href="${base}/chat">Open chat</a></c:otherwise>
+    </c:choose>
+</nav>

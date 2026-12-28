@@ -1,0 +1,30 @@
+<%-- The panel on the right of every page once you have signed in. --%>
+<aside id="sidebar">
+    <a class="brand" href="${base}/home"><img src="${base}/img/favicon.svg" alt="" width="28" height="28">Mini Chat</a>
+    <nav class="tabs" aria-label="Pages">
+        <a href="${base}/chat" ${tab == 'chat' ? 'aria-current="page"' : ''}>Chat</a>
+        <a href="${base}/rooms" ${tab == 'rooms' ? 'aria-current="page"' : ''}>Rooms</a>
+        <a href="${base}/people" ${tab == 'people' ? 'aria-current="page"' : ''}>People</a>
+        <a href="${base}/profile" ${tab == 'profile' ? 'aria-current="page"' : ''}>Profile</a>
+    </nav>
+    <nav id="rooms" aria-label="Chat rooms">
+        <c:forEach var="room" items="${rooms}">
+            <a class="tone-${room.id % 6}" href="${base}/chat?room=${room.id}" data-id="${room.id}" ${room.id == current.id ? 'aria-current="page"' : ''}><span class="swatch"></span><span class="room-name"><c:out value="${room.name}"/></span></a>
+        </c:forEach>
+    </nav>
+    <c:if test="${tab != 'rooms'}">
+        <form class="new-room" method="post" action="${base}/rooms">
+            <label for="name">New room</label>
+            <div class="row">
+                <input id="name" name="name" placeholder="Room name" maxlength="30" autocomplete="off" required>
+                <button>Create</button>
+            </div>
+        </form>
+    </c:if>
+    <form class="me" method="post" action="${base}/logout">
+        <span class="avatar" data-person="<c:out value='${user.username}'/>" aria-hidden="true"></span>
+        <span class="my-name"><c:out value="${user.username}"/></span>
+        <button class="plain">Sign out</button>
+    </form>
+</aside>
+<button id="backdrop" aria-label="Close menu" tabindex="-1"></button>
