@@ -33,7 +33,7 @@ public class MessageDao {
                     FROM messages m JOIN users u ON u.id = m.user_id
                     WHERE m.room_id = ? AND m.id > ?
                     ORDER BY m.id DESC LIMIT 100
-                ) ORDER BY id""";
+                ) AS latest ORDER BY id""";
         try (Connection c = Database.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setLong(1, roomId);

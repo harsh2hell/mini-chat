@@ -47,7 +47,7 @@ public class RoomDao {
                 return new Room(keys.getLong(1), name);
             }
         } catch (SQLException e) {
-            if (Database.DUPLICATE.equals(e.getSQLState())) {
+            if (Database.isDuplicate(e)) {
                 return null;
             }
             throw e;

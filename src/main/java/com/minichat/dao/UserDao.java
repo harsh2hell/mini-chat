@@ -32,7 +32,7 @@ public class UserDao {
                 return new User(keys.getLong(1), username);
             }
         } catch (SQLException e) {
-            if (Database.DUPLICATE.equals(e.getSQLState())) {
+            if (Database.isDuplicate(e)) {
                 return null;
             }
             throw e;

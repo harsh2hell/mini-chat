@@ -1,6 +1,11 @@
 package com.minichat.web;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.Properties;
 
 import com.minichat.dao.Database;
 
@@ -8,23 +13,22 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 
-/** Opens the database when the app starts and closes it when the app stops. */
+/** Reads db.properties and connects to MySQL when the app starts. */
 @WebListener
 public class AppListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent event) {
-        String file = System.getProperty("minichat.db",
-                System.getProperty("user.home") + "/mini-chat-data/chat");
-        try {
-            Database.start("jdbc:h2:file:" + file);
-        } catch (SQLException e) {
-            throw new IllegalStateException("Could not open the database at " + file, e);
+        String file = System.getProperty("minichat.config", "db.properties");
+        Properties config = new Properties();
+        try (Reader reader = Files.newBufferedReader(Path.of(file))) {
+            config.load(reader);
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Database.start(config.getProperty("url"), config.getProperty("user"), config.getProperty("password"));
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (ClassNotFoundException | SQLException e) {
+            throw new IllegalStateException("Could not connect to MySQL. Is it running, and is " + file + " right?", e);
         }
-    }
-
-    @Override
-    public void contextDestroyed(ServletContextEvent event) {
-        Database.stop();
     }
 }

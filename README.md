@@ -6,7 +6,7 @@ A group chat web app built with Java servlets, JSP and JDBC. People create an ac
 
 ## Run it
 
-You need JDK 17 or newer. Nothing else has to be installed: Tomcat, the database and the build tool are downloaded the first time, so that run needs the internet.
+You need JDK 17 or newer and MySQL 8. Set up `db.properties` first, as described under How it is built. Tomcat, the MySQL driver and the build tool are downloaded the first time, so that run needs the internet.
 
 ```bash
 ./gradlew run
@@ -45,7 +45,7 @@ Anyone on the same network can open the app while it runs, and messages travel o
 | Pages | `src/main/webapp` | JSP pages, CSS and three small JavaScript files |
 | Servlets | `web/` | Handle each request |
 | Filter | `web/AuthFilter.java` | Sends people who are not signed in to the login page |
-| Listener | `web/AppListener.java` | Opens and closes the database |
+| Listener | `web/AppListener.java` | Reads `db.properties` and connects to the database |
 | DAO classes | `dao/` | All the SQL, using JDBC prepared statements |
 | Model classes | `model/` | The data the pages show, such as User, Room and Message |
 
@@ -61,7 +61,7 @@ Anyone on the same network can open the app while it runs, and messages travel o
 | `/profile` | GET, POST | `ProfileServlet` | Shows your profile, changes your password |
 | `/messages` | GET, POST | `MessagesServlet` | Returns new messages as JSON, saves a message |
 
-The database is H2, stored in the `data` folder. It has three tables: `users`, `rooms` and `messages`. Delete `data` to start again.
+The database is MySQL. Start your MySQL server, copy `db.example.properties` to `db.properties` and type your MySQL password in it. The app creates the `minichat` database and its three tables: `users`, `rooms` and `messages`.
 
 ## Other commands
 

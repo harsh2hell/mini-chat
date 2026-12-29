@@ -1,23 +1,24 @@
 package com.minichat.dao;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import org.h2.jdbcx.JdbcConnectionPool;
-
-/** Opens the H2 database, creates the tables and hands out JDBC connections. */
+/** Connects to the MySQL database, creates the tables and hands out JDBC connections. */
 public final class Database {
 
-    /** Standard SQL state for "this value must be unique". */
-    public static final String DUPLICATE = "23505";
-
-    private static JdbcConnectionPool pool;
+    private static String url;
+    private static String user;
+    private static String password;
 
     private Database() { }
 
-    public static void start(String url) throws SQLException {
-        pool = JdbcConnectionPool.create(url, "sa", "");
+    /** Remembers how to connect and creates the tables the first time. */
+    public static void start(String url, String user, String password) throws SQLException {
+        Database.url = url;
+        Database.user = user;
+        Database.password = password;
         try (Connection c = getConnection(); Statement s = c.createStatement()) {
             s.execute("""
                 CREATE TABLE IF NOT EXISTS users (
@@ -33,10 +34,12 @@ public final class Database {
             s.execute("""
                 CREATE TABLE IF NOT EXISTS messages (
                     id      BIGINT AUTO_INCREMENT PRIMARY KEY,
-                    room_id BIGINT NOT NULL REFERENCES rooms(id),
-                    user_id BIGINT NOT NULL REFERENCES users(id),
+                    room_id BIGINT NOT NULL,
+                    user_id BIGINT NOT NULL,
                     body    VARCHAR(1000) NOT NULL,
-                    sent_at BIGINT NOT NULL
+                    sent_at BIGINT NOT NULL,
+                    FOREIGN KEY (room_id) REFERENCES rooms(id),
+                    FOREIGN KEY (user_id) REFERENCES users(id)
                 )""");
             s.execute("""
                 INSERT INTO rooms (name)
@@ -45,12 +48,11 @@ public final class Database {
     }
 
     public static Connection getConnection() throws SQLException {
-        return pool.getConnection();
+        return DriverManager.getConnection(url, user, password);
     }
 
-    public static void stop() {
-        if (pool != null) {
-            pool.dispose();
-        }
+    /** True if a value that must be unique, such as a username, is already saved. */
+    static boolean isDuplicate(SQLException e) {
+        return e.getSQLState() != null && e.getSQLState().startsWith("23");
     }
 }

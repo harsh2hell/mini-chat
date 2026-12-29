@@ -20,11 +20,12 @@ dependencies {
     providedCompile 'org.apache.tomcat.embed:tomcat-embed-core:10.1.63'
     providedCompile 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.63'
 
-    implementation 'com.h2database:h2:2.3.232'
+    runtimeOnly 'com.mysql:mysql-connector-j:8.4.0'
     implementation 'com.google.code.gson:gson:2.11.0'
     implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'
     runtimeOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
 
+    testImplementation 'com.h2database:h2:2.3.232'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -39,7 +40,7 @@ application {
 }
 
 run {
-    systemProperty 'minichat.db', file('data/chat').absolutePath
+    systemProperty 'minichat.config', file('db.properties').absolutePath
 }
 
 test {

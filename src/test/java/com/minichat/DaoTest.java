@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -29,12 +28,7 @@ class DaoTest {
 
     @BeforeEach
     void open() throws Exception {
-        Database.start("jdbc:h2:mem:" + System.nanoTime() + ";DB_CLOSE_DELAY=-1");
-    }
-
-    @AfterEach
-    void close() {
-        Database.stop();
+        Database.start("jdbc:h2:mem:" + System.nanoTime() + ";DB_CLOSE_DELAY=-1", "sa", "");
     }
 
     @Test
